@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Jaymar Abejon</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .about-body { padding: 6rem 4rem; }
+    .about-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr;
+      gap: 6rem; align-items: start;
+    }
+    .about-text p {
+      font-size: 1.02rem; line-height: 1.82; color: var(--muted);
+      margin-bottom: 1.6rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+
+    /* STATS */
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); margin-top: 3rem;
+    }
+    .stat { background: var(--card); padding: 2rem; }
+    .stat-num {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 2.8rem; color: var(--accent);
+      letter-spacing: -0.04em; line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); margin-top: 0.4rem;
+    }
+
+    /* SERVICES */
+    .services-list { list-style: none; }
+    .services-list li {
+      padding: 1.4rem 0; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      transition: padding-left 0.2s; cursor: none;
+    }
+    .services-list li:hover { padding-left: 0.6rem; }
+    .services-list li:first-child { border-top: 1px solid var(--border); }
+    .service-name {
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    }
+    .service-tag {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--muted2); padding: 0.25rem 0.6rem;
+    }
+
+    /* SKILLS GRID */
+    .skills-section { padding: 0 4rem 6rem; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .skill-card {
+      background: var(--card); padding: 2.5rem;
+      position: relative; overflow: hidden; transition: background 0.2s;
+    }
+    .skill-card:hover { background: #1b1b1b; }
+    .skill-card::after {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 3px; height: 0; background: var(--accent);
+      transition: height 0.3s;
+    }
+    .skill-card:hover::after { height: 100%; }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 1.2rem; display: block; }
+    .skill-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .skill-desc { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+    .skill-proof { margin-top: 1.1rem; font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+
+    /* PROCESS */
+    .process-section { padding: 0 4rem 6rem; }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .process-step { background: var(--card); padding: 2.5rem; }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 3rem; color: #1e1e1e; letter-spacing: -0.04em;
+      line-height: 1; margin-bottom: 1.5rem;
+    }
+    .step-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.6rem; }
+    .step-desc { font-size: 0.85rem; line-height: 1.6; color: var(--muted); }
+
+    @media (max-width: 768px) {
+      .about-body { padding: 3rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .skills-section, .process-section { padding: 0 1.5rem 4rem; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Jaymar<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg">ABOUT</div>
+    <div class="page-header-label">Who I am</div>
+    <h1>Developer.<br/><em>Builder.</em><br/>Freelancer.</h1>
+  </div>
+
+  <!-- ABOUT BODY -->
+  <section class="about-body">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-label" style="margin-bottom:2rem">My Story</div>
+        <p>I'm <strong>Jaymar Abejon</strong>, a web developer based in the <strong>Philippines</strong> with a focus on e-commerce development and full-stack web solutions. I'm an incoming Computer Science student who started building real projects early — and never stopped.</p>
+        <p>I discovered web development through curiosity and quickly realized I had a knack for building things that not only look great, but <strong>actually work</strong>. From a simple HTML page to complete Shopify and WooCommerce stores, I've grown by shipping real projects for real clients.</p>
+        <p>I specialize in <strong>Shopify, WooCommerce, Laravel, WordPress, and PHP</strong>. Every site I build prioritizes performance — page speed, mobile responsiveness, and clean code that you can actually maintain.</p>
+        <p>As a freelancer, I believe in <strong>transparent pricing, clear communication, and zero surprises</strong>. You get a developer who cares about your project as much as you do.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Projects Done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">90+</div>
+            <div class="stat-label">PageSpeed Score</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Platforms</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">PH</div>
+            <div class="stat-label">Remote Ready</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-label" style="margin-bottom:1.5rem">What I Offer</div>
+        <ul class="services-list">
+          <li>
+            <span class="service-name">E-Commerce Development</span>
+            <span class="service-tag">Shopify / WooCommerce</span>
+          </li>
+          <li>
+            <span class="service-name">Custom Web Apps</span>
+            <span class="service-tag">Laravel / PHP</span>
+          </li>
+          <li>
+            <span class="service-name">WordPress Sites</span>
+            <span class="service-tag">Themes / Plugins</span>
+          </li>
+          <li>
+            <span class="service-name">Frontend Development</span>
+            <span class="service-tag">HTML / CSS / JS</span>
+          </li>
+          <li>
+            <span class="service-name">Performance & SEO</span>
+            <span class="service-tag">PageSpeed / Core Web Vitals</span>
+          </li>
+          <li>
+            <span class="service-name">Site Maintenance</span>
+            <span class="service-tag">Ongoing Support</span>
+          </li>
+        </ul>
+        <div style="margin-top:2.5rem">
+          <a href="contact.html" class="btn-primary">Work With Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-section">
+    <div class="section-label reveal">Skills & Tools</div>
+    <div class="section-title reveal">What I build<br/>with daily.</div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="skill-icon">🛍️</span>
+        <div class="skill-name">Shopify</div>
+        <div class="skill-desc">Theme customization, Liquid templating, custom storefronts, app integrations, and full store setup from scratch to launch.</div>
+        <div class="skill-proof">✓ E-commerce stores built & live</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🛒</span>
+        <div class="skill-name">WooCommerce</div>
+        <div class="skill-desc">Full WooCommerce setup, custom product pages, payment gateway integration, inventory management, and plugin configuration.</div>
+        <div class="skill-proof">✓ WordPress + WooCommerce builds</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">⚡</span>
+        <div class="skill-name">Laravel & PHP</div>
+        <div class="skill-desc">Backend web apps, REST APIs, database design with MySQL, authentication systems, admin dashboards, and CRUD operations.</div>
+        <div class="skill-proof">✓ Custom web app projects</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-name">HTML / CSS / JS</div>
+        <div class="skill-desc">Pixel-perfect responsive layouts, CSS animations, cross-browser compatibility, and clean semantic markup that scores well.</div>
+        <div class="skill-proof">✓ Multiple sites delivered</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">📱</span>
+        <div class="skill-name">WordPress</div>
+        <div class="skill-desc">Custom theme development, plugin integration, Elementor/Gutenberg, content management, and production site performance tuning.</div>
+        <div class="skill-proof">✓ WordPress projects live</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🚀</span>
+        <div class="skill-name">Performance & SEO</div>
+        <div class="skill-desc">Achieving 90+ PageSpeed scores on mobile and desktop, clean URLs, image optimization, lazy loading, and Core Web Vitals compliance.</div>
+        <div class="skill-proof">✓ 90+ PageSpeed delivered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="section-label reveal">How I Work</div>
+    <div class="section-title reveal">Simple process,<br/>zero surprises.</div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">Discovery</div>
+        <div class="step-desc">We talk about your goals, timeline, and budget. I ask the right questions so nothing gets missed before we start.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Proposal</div>
+        <div class="step-desc">You get a clear scope, fixed price, and delivery timeline — no surprise invoices or scope creep at the end.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Build</div>
+        <div class="step-desc">I build, you review. Regular updates keep you in the loop. Revisions are part of the process, not extra charges.</div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Handoff</div>
+        <div class="step-desc">Clean delivery with documentation so you can manage the site independently — no technical knowledge required.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <a href="index.html">Jaymar Abejon</a> — Philippines · Remote</p>
+    <p><a href="mailto:jaymarabejon940@gmail.com">jaymarabejon940@gmail.com</a></p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

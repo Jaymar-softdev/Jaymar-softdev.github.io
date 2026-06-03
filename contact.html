@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Jaymar Abejon</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .contact-body { padding: 5rem 4rem 7rem; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    /* LEFT */
+    .contact-left { background: var(--card); padding: 4rem; }
+    .contact-big {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      letter-spacing: -0.04em; line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+    .contact-big .accent { color: var(--accent); }
+    .contact-note {
+      font-size: 0.95rem; line-height: 1.75;
+      color: var(--muted); max-width: 380px; margin-bottom: 3rem;
+    }
+    .contact-note strong { color: var(--text); font-weight: 500; }
+
+    .contact-channels { list-style: none; }
+    .contact-channels li {
+      padding: 1.3rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-channels li:first-child { border-top: 1px solid var(--border); }
+    .contact-channels a {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Syne', sans-serif; font-weight: 600; font-size: 0.95rem;
+      color: var(--text); text-decoration: none; transition: color 0.2s;
+    }
+    .contact-channels a:hover { color: var(--accent); }
+    .ch-label {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+    }
+    .avail-row {
+      display: flex; align-items: center; gap: 0.6rem; margin-top: 2.5rem;
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .avail-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4cff72; box-shadow: 0 0 8px #4cff7280;
+      animation: pulse 2s infinite;
+    }
+
+    /* RIGHT - FORM */
+    .contact-right { background: var(--bg2); padding: 4rem; }
+    .form-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 2.5rem;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-label {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); display: block; margin-bottom: 0.6rem;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 300;
+      padding: 0.85rem 1rem; outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none; appearance: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+    }
+    .form-textarea { resize: vertical; min-height: 130px; }
+    .form-select { cursor: none; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-submit {
+      width: 100%; background: var(--accent); color: var(--bg);
+      border: none; font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 1.1rem 2rem; cursor: none; transition: opacity 0.2s;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { opacity: 0.85; }
+    .form-note {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.06em; color: var(--muted); margin-top: 1rem;
+      text-align: center;
+    }
+
+    /* SUCCESS */
+    .form-success {
+      display: none; text-align: center; padding: 3rem 1rem;
+    }
+    .form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 0.8rem;
+    }
+    .form-success-msg { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* FAQ */
+    .faq-section { padding: 5rem 4rem 0; }
+    .faq-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+    }
+    .faq-item { background: var(--card); padding: 2.5rem; }
+    .faq-q {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; margin-bottom: 0.8rem;
+    }
+    .faq-a { font-size: 0.88rem; line-height: 1.7; color: var(--muted); }
+    .faq-a strong { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 768px) {
+      .contact-body { padding: 3rem 1.5rem 5rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-section { padding: 3rem 1.5rem 0; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Jaymar<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="mailto:jaymarabejon940@gmail.com" class="nav-cta">Email Me</a>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg">CONTACT</div>
+    <div class="page-header-label">Get in touch</div>
+    <h1>Let's build<br/>something<br/><em>great.</em></h1>
+  </div>
+
+  <section class="contact-body">
+    <div class="contact-grid reveal">
+
+      <!-- LEFT -->
+      <div class="contact-left">
+        <div class="contact-big">
+          Have a<br/>project<br/><span class="accent">in mind?</span>
+        </div>
+        <p class="contact-note">
+          Whether it's a <strong>Shopify store</strong>, a <strong>WooCommerce build</strong>, a custom Laravel app, or a WordPress site — I'd love to hear about it. Fast replies, honest rates, zero surprises.
+        </p>
+        <ul class="contact-channels">
+          <li>
+            <a href="mailto:jaymarabejon940@gmail.com">
+              <span>jaymarabejon940@gmail.com</span>
+              <span class="ch-label">Email</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/Jaymar-softdev" target="_blank">
+              <span>github.com/Jaymar-softdev</span>
+              <span class="ch-label">GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.freelancer.com" target="_blank">
+              <span>Hire on Freelancer.com</span>
+              <span class="ch-label">Freelance Platform</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://linkedin.com/in/jaymar-abejon" target="_blank">
+              <span>linkedin.com/in/jaymar-abejon</span>
+              <span class="ch-label">LinkedIn</span>
+            </a>
+          </li>
+        </ul>
+        <div class="avail-row">
+          <div class="avail-dot"></div>
+          Available now · Philippines · Remote
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="contact-right">
+        <div id="contactForm">
+          <div class="form-title">Send me a message</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Your Name</label>
+              <input class="form-input" type="text" id="name" placeholder="John Dela Cruz"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email Address</label>
+              <input class="form-input" type="email" id="email" placeholder="john@example.com"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="service">What do you need?</label>
+            <select class="form-select" id="service">
+              <option value="">Select a service...</option>
+              <option>Shopify Store</option>
+              <option>WooCommerce Store</option>
+              <option>WordPress Website</option>
+              <option>Laravel / PHP App</option>
+              <option>Frontend / Landing Page</option>
+              <option>Performance Optimization</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="budget">Budget Range</label>
+            <select class="form-select" id="budget">
+              <option value="">Select a budget...</option>
+              <option>Under ₱5,000</option>
+              <option>₱5,000 – ₱15,000</option>
+              <option>₱15,000 – ₱30,000</option>
+              <option>₱30,000+</option>
+              <option>Let's discuss</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Tell me about your project</label>
+            <textarea class="form-textarea" id="message" placeholder="Describe your project, goals, and timeline..."></textarea>
+          </div>
+          <button class="form-submit" id="submitBtn" onclick="handleSubmit()">Send Message →</button>
+          <p class="form-note">Usually replies within 24 hours · Philippines time (UTC+8)</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✓</div>
+          <div class="form-success-title">Message Sent!</div>
+          <p class="form-success-msg">Thanks for reaching out. I'll get back to you within 24 hours. In the meantime, feel free to check out my <a href="projects.html" style="color:var(--accent)">projects</a>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-label reveal">FAQ</div>
+    <div class="section-title reveal">Common questions.</div>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <div class="faq-q">How much do you charge?</div>
+        <div class="faq-a">Rates depend on the scope and complexity of the project. I offer <strong>competitive freelance rates</strong> that are fair for both sides — much more affordable than agencies, with the same quality. Let's talk and I'll give you a clear quote.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How long does a project take?</div>
+        <div class="faq-a">A simple landing page can be done in <strong>3–5 days</strong>. A full e-commerce store typically takes <strong>1–3 weeks</strong> depending on features. I'll give you a realistic timeline before we start — no vague estimates.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which platform should I use — Shopify or WooCommerce?</div>
+        <div class="faq-a">It depends on your needs. <strong>Shopify</strong> is easier to manage and great for fast launches. <strong>WooCommerce</strong> gives more flexibility and lower long-term costs. I'll help you decide based on your business model.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you provide support after launch?</div>
+        <div class="faq-a">Yes. Every project comes with a <strong>handoff session and documentation</strong> so you can manage things yourself. I also offer ongoing maintenance if you need it. You won't be left alone after go-live.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can you guarantee a 90+ PageSpeed score?</div>
+        <div class="faq-a">Yes — for projects I build from scratch, I optimize for <strong>90+ PageSpeed on both mobile and desktop</strong>. Clean code, optimized images, and no unnecessary bloat.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you work with international clients?</div>
+        <div class="faq-a">Absolutely. I'm based in the <strong>Philippines and available remotely</strong> to clients worldwide. I communicate in English and am flexible with time zones for calls and updates.</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: 6rem"></div>
+
+  <footer>
+    <p>© 2026 <a href="index.html">Jaymar Abejon</a> — Philippines · Remote</p>
+    <p><a href="mailto:jaymarabejon940@gmail.com">jaymarabejon940@gmail.com</a></p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    function handleSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+      // Build mailto link
+      const service = document.getElementById('service').value;
+      const budget = document.getElementById('budget').value;
+      const subject = encodeURIComponent(`Project Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\nBudget: ${budget}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:jaymarabejon940@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('formSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

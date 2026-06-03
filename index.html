@@ -1,124 +1,308 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jaymar.dev</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jaymar Abejon — Web Developer & E-Commerce Specialist</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* HOME-SPECIFIC */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(100px, 18vw, 260px);
+      color: transparent; -webkit-text-stroke: 1px #1a1a1a;
+      white-space: nowrap; pointer-events: none; user-select: none; z-index: 0;
+      letter-spacing: -0.04em;
+    }
+    .hero-tag {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.8rem;
+      position: relative; z-index: 1;
+      opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-tag::before { content: ''; display: block; width: 32px; height: 1px; background: var(--accent); }
+    .avail-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #4cff72; box-shadow: 0 0 7px #4cff7280;
+      animation: pulse 2s infinite; display: inline-block;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(3.2rem, 8.5vw, 8rem);
+      line-height: 0.9; letter-spacing: -0.04em;
+      position: relative; z-index: 1;
+      opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+    }
+    .hero h1 .accent { color: var(--accent); display: block; }
+    .hero-sub {
+      margin-top: 2.8rem;
+      display: flex; align-items: flex-start; gap: 5rem;
+      position: relative; z-index: 1;
+      opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+    }
+    .hero-desc { max-width: 400px; font-size: 1rem; line-height: 1.75; color: var(--muted); }
+    .hero-desc strong { color: var(--text); font-weight: 500; }
+    .hero-actions { display: flex; gap: 1rem; align-items: center; flex-shrink: 0; margin-top: 0.2rem; }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; right: 4rem;
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+      writing-mode: vertical-rl;
+      display: flex; align-items: center; gap: 0.8rem; z-index: 1;
+      opacity: 0; animation: fadeUp 0.7s 0.9s forwards;
+    }
+    .hero-scroll::after { content: ''; display: block; width: 1px; height: 48px; background: var(--muted2); }
 
-    <nav>
-      <div class="container nav-inner">
-        <a href="#" class="logo">Jaymar.dev</a>
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
+    /* INTRO STRIP */
+    .intro-strip {
+      padding: 5rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px; background: var(--border);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .intro-item { background: var(--bg2); padding: 3rem 2.5rem; }
+    .intro-num {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: 3.5rem; color: var(--accent); letter-spacing: -0.04em;
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .intro-label {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+    .intro-desc { margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+
+    /* SELECTED WORK PREVIEW */
+    .home-work { padding: 7rem 4rem; }
+    .work-preview-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1px; background: var(--border); border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+    .work-preview-item {
+      background: var(--card); padding: 3rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 280px; position: relative; overflow: hidden;
+      transition: background 0.25s; cursor: none;
+    }
+    .work-preview-item:hover { background: #161616; }
+    .work-preview-item::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .work-preview-item:hover::after { width: 100%; }
+    .work-num {
+      font-family: 'DM Mono', monospace; font-size: 0.62rem;
+      letter-spacing: 0.15em; color: var(--muted);
+    }
+    .work-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 1rem 0; }
+    .work-tag {
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid #2a3300;
+      background: #151900; padding: 0.2rem 0.55rem;
+    }
+    .work-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .work-link {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text); text-decoration: none; margin-top: 1.5rem;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .work-link:hover { color: var(--accent); }
+    .work-link::after { content: '→'; transition: transform 0.2s; }
+    .work-link:hover::after { transform: translateX(4px); }
+
+    /* CTA BAND */
+    .cta-band {
+      background: var(--accent); padding: 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cta-band-title {
+      font-family: 'Syne', sans-serif; font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      letter-spacing: -0.04em; color: var(--bg); line-height: 1;
+    }
+    .btn-dark {
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); background: var(--bg);
+      padding: 1rem 2.2rem; text-decoration: none;
+      transition: opacity 0.2s; flex-shrink: 0; cursor: none;
+    }
+    .btn-dark:hover { opacity: 0.85; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 0 1.5rem 4rem; }
+      .hero h1 { font-size: 3.2rem; }
+      .hero-sub { flex-direction: column; gap: 2rem; }
+      .hero-scroll { display: none; }
+      .intro-strip { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .home-work { padding: 4rem 1.5rem; }
+      .work-preview-grid { grid-template-columns: 1fr; }
+      .cta-band { flex-direction: column; gap: 2rem; padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">Jaymar<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">JAYMAR</div>
+    <div class="hero-tag"><span class="avail-dot"></span> Available for freelance work</div>
+    <h1>
+      Web Dev<br/>
+      <span class="accent">&amp; E-Commerce</span>
+    </h1>
+    <div class="hero-sub">
+      <p class="hero-desc">
+        I build <strong>high-performance e-commerce stores</strong> and web apps using Shopify, WooCommerce, Laravel &amp; WordPress — clean code, fast loads, checkouts that convert.
+      </p>
+      <div class="hero-actions">
+        <a href="projects.html" class="btn-primary">View Work</a>
+        <a href="contact.html" class="btn-ghost">Let's Talk</a>
       </div>
-    </nav>
+    </div>
+    <div class="hero-scroll">Scroll</div>
+  </section>
 
-    <section id="hero">
-      <div class="hero-glow"></div>
-      <div class="container hero-inner">
-        <span class="tag">Open to freelance work</span>
-        <h1 class="hero-heading">
-          Hello, I'm <span class="name">Jaymar</span><br>
-          I build things for the web.
-        </h1>
-        <p class="desc">Incoming Computer Science student & freelance web developer. I build clean, functional websites for small businesses and individuals — at rates that actually make sense for you.</p>
-        <div class="btn-row">
-          <a href="#projects" class="btn-primary">View my work</a>
-          <a href="#contact" class="btn-outline">Contact me</a>
-        </div>
-      </div>
-    </section>
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">Shopify <span>✦</span></div>
+      <div class="marquee-item">WooCommerce <span>✦</span></div>
+      <div class="marquee-item">Laravel <span>✦</span></div>
+      <div class="marquee-item">WordPress <span>✦</span></div>
+      <div class="marquee-item">PHP <span>✦</span></div>
+      <div class="marquee-item">JavaScript <span>✦</span></div>
+      <div class="marquee-item">HTML &amp; CSS <span>✦</span></div>
+      <div class="marquee-item">PageSpeed 90+ <span>✦</span></div>
+      <div class="marquee-item">Shopify <span>✦</span></div>
+      <div class="marquee-item">WooCommerce <span>✦</span></div>
+      <div class="marquee-item">Laravel <span>✦</span></div>
+      <div class="marquee-item">WordPress <span>✦</span></div>
+      <div class="marquee-item">PHP <span>✦</span></div>
+      <div class="marquee-item">JavaScript <span>✦</span></div>
+      <div class="marquee-item">HTML &amp; CSS <span>✦</span></div>
+      <div class="marquee-item">PageSpeed 90+ <span>✦</span></div>
+    </div>
+  </div>
 
-    <section id="about">
-      <div class="container">
-        <p class="section-label">Skills</p>
-        <div class="skills-grid">
-          <span class="skill-chip">HTML</span>
-          <span class="skill-chip">CSS</span>
-          <span class="skill-chip">JavaScript</span>
-          <span class="skill-chip">Responsive Design</span>
-          <span class="skill-chip">Git & GitHub</span>
-        </div>
-      </div>
-    </section>
+  <!-- STATS STRIP -->
+  <div class="intro-strip">
+    <div class="intro-item reveal">
+      <div class="intro-num">5+</div>
+      <div class="intro-label">Projects Delivered</div>
+      <div class="intro-desc">Web apps, e-commerce stores, and portfolio sites shipped to real clients.</div>
+    </div>
+    <div class="intro-item reveal">
+      <div class="intro-num">90+</div>
+      <div class="intro-label">PageSpeed Score</div>
+      <div class="intro-desc">Mobile and desktop performance that search engines and users love.</div>
+    </div>
+    <div class="intro-item reveal">
+      <div class="intro-num">3+</div>
+      <div class="intro-label">Platforms Mastered</div>
+      <div class="intro-desc">Shopify, WooCommerce, and Laravel — plus WordPress and vanilla stack.</div>
+    </div>
+  </div>
 
-    <section id="projects">
-      <div class="container">
-        <p class="section-label">Projects</p>
-        <div class="projects-grid">
-
-          <div class="project-card">
-            <div class="card-top">
-              <span class="card-num">01</span>
-              <span class="proj-tag">HTML · CSS · JS</span>
-            </div>
-            <p class="proj-title">Portfolio Website</p>
-            <p class="proj-desc">A personal portfolio to showcase my projects and skills.</p>
-            <a href="#" class="card-link">View project →</a>
+  <!-- SELECTED WORK -->
+  <section class="home-work">
+    <div class="section-label reveal">Selected Work</div>
+    <div class="section-title reveal">Recent projects.</div>
+    <div class="work-preview-grid reveal">
+      <div class="work-preview-item">
+        <div>
+          <div class="work-num">01</div>
+          <div class="work-tags">
+            <span class="work-tag">HTML</span>
+            <span class="work-tag">CSS</span>
+            <span class="work-tag">JS</span>
           </div>
-
-          <div class="project-card project-card--dim">
-            <div class="card-top">
-              <span class="card-num">02</span>
-              <span class="proj-tag coming">Coming soon</span>
-            </div>
-            <p class="proj-title">Project Two</p>
-            <p class="proj-desc">Currently working on this. Check back soon!</p>
-          </div>
-
-          <div class="project-card project-card--dim">
-            <div class="card-top">
-              <span class="card-num">03</span>
-              <span class="proj-tag coming">Coming soon</span>
-            </div>
-            <p class="proj-title">Project Three</p>
-            <p class="proj-desc">Currently working on this. Check back soon!</p>
-          </div>
-
+          <div class="work-title">Personal Portfolio Website</div>
         </div>
+        <a href="https://jaymar-softdev.github.io/" target="_blank" class="work-link">View Live</a>
       </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <p class="section-label">Contact</p>
-        <div class="contact-wrapper">
-          <h2 class="contact-heading">Let's build something together.</h2>
-          <div class="contact-box">
-            <a href="mailto:jaymarabejon940@gmail.com" class="contact-item">
-              <span class="contact-icon">✉</span>
-              jaymarabejon940@gmail.com
-            </a>
-            <a href="https://github.com/Jaymar-softdev" class="contact-item">
-              <span class="contact-icon">◈</span>
-              github.com/Jaymar-softdev
-            </a>
-            <a href="#" class="contact-item">
-              <span class="contact-icon">◉</span>
-              linkedin.com/in/Jaymar Abejon
-            </a>
-            <div class="contact-item">
-              <span class="contact-icon">◎</span>
-              Philippines · Available remotely
-            </div>
+      <div class="work-preview-item">
+        <div>
+          <div class="work-num">02</div>
+          <div class="work-tags">
+            <span class="work-tag">Shopify</span>
+            <span class="work-tag">Liquid</span>
           </div>
+          <div class="work-title">Shopify Fashion Store</div>
         </div>
+        <a href="projects.html" class="work-link">See Details</a>
       </div>
-    </section>
-
-    <footer>
-      <div class="container footer-inner">
-        <p>Built with HTML, CSS & JS</p>
-        <p>Jaymar © 2026</p>
+      <div class="work-preview-item">
+        <div>
+          <div class="work-num">03</div>
+          <div class="work-tags">
+            <span class="work-tag">WooCommerce</span>
+            <span class="work-tag">WordPress</span>
+          </div>
+          <div class="work-title">WooCommerce Store Build</div>
+        </div>
+        <a href="projects.html" class="work-link">See Details</a>
       </div>
-    </footer>
+      <div class="work-preview-item">
+        <div>
+          <div class="work-num">04</div>
+          <div class="work-tags">
+            <span class="work-tag">Laravel</span>
+            <span class="work-tag">PHP</span>
+          </div>
+          <div class="work-title">Custom Web Application</div>
+        </div>
+        <a href="projects.html" class="work-link">See Details</a>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <a href="projects.html" class="btn-ghost">View All Projects</a>
+    </div>
+  </section>
 
-  </body>
+  <!-- CTA BAND -->
+  <div class="cta-band reveal">
+    <div class="cta-band-title">Have a project<br/>in mind?</div>
+    <a href="contact.html" class="btn-dark">Let's Talk →</a>
+  </div>
+
+  <footer>
+    <p>© 2026 <a href="index.html">Jaymar Abejon</a> — Philippines · Remote</p>
+    <p><a href="mailto:jaymarabejon940@gmail.com">jaymarabejon940@gmail.com</a></p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
 </html>
